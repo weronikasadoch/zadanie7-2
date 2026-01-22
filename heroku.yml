@@ -1,0 +1,17 @@
+setup:
+  addons:
+    - plan: heroku-postgresql:essential-0
+  config:
+    GITEA__database__DB_TYPE: postgres
+    GITEA__security__INSTALL_LOCK: "true"
+    GITEA__server__DISABLE_SSH: "true"
+    GITEA__server__START_SSH_SERVER: "false"
+    GITEA__server__SSH_DOMAIN: ""
+
+build:
+  docker:
+    web: Dockerfile
+
+run:
+  web: /usr/local/bin/boot.sh
+
